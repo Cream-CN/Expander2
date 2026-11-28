@@ -408,14 +408,42 @@ FodyWeavers.xsd
 *.tsv
 /_gen_registry.inc
 
-# CLI 版已移出解决方案，不再由 git 跟踪（保留本地文件）
-/ExpanderCLI.cpp
-/ExpanderCLI.vcxproj
-/ExpanderCLI.vcxproj.filters
+# CLI 子工程：源码与工程文件入库，构建产物不入库
+!/ExpanderCLI.cpp
 /ExpanderCLI.vcxproj.user
 /ExpanderCLI/
+/obj/
+/bin/
 
 # 清理归档：构建产物与散落的手动编译/诊断文件
 /ignore/
 /Docs/构建参数与代码审阅.md
 /自定义的规则集.ruleset
+
+# 只保留主工程（Expander.vcxproj）：以下内容不再纳入版本库，本地文件保留
+/ExpanderClean.vcxproj
+/ExpanderClean.vcxproj.filters
+/ExpanderClean.vcxproj.user
+/tools/
+/Assets/
+
+# 本地构建产物与中间目录（一律不入库）
+/.vs/
+/Expander/
+/ExpanderClean/
+/ExpanderCLI/
+/x64/
+/Debug/
+/Release/
+/lese/
+/_bench.obj
+/ExpanderCLI.obj
+/ExpanderCLI.exe
+/after_registry.txt
+*.obj
+*.pdb
+*.ilk
+*.ipdb
+*.iobj
+*.tlog
+*.lastbuildstate
